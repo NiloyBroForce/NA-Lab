@@ -1,15 +1,11 @@
-
 1; % Run as script
-
-
-
 
 function res = newton_step(f, f1, x)
 
     derivative = f1(x);
 
-    if abs(derivative) < 1e-12
-        error("Derivative is too close to zero!");
+    if (abs(derivative) < 1e-12)
+        res= x+1e4;%nudge value
     endif
 
     res = x - (f(x) / derivative);
@@ -30,8 +26,6 @@ function res = newton_rhapson(f, f1, x, eps)
 endfunction
 
 
-% Main script
-
 pkg load symbolic
 
 % Take equation as input
@@ -41,7 +35,6 @@ equation = input("Enter equation: ", "s");
 % Convert string into symbolic expression
 f_sym = sym(equation);
 
-% Automatically calculate derivative
 df_sym = diff(f_sym, x);
 
 % Convert expressions into function handles

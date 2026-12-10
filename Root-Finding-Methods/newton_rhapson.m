@@ -1,5 +1,5 @@
-
 1;%run as script
+
 function y=f(x)
 
     y= x * x * x - 2 * x * x - 4;
@@ -31,11 +31,9 @@ function res= newton_rhapson( x,  eps)
 end
 
 
-     l = 1;
-     r = 3;
-     mid = (l + r) / 2;
-     eps = 1e-6;
-     root_x = newton_rhapson(mid, eps);
+x_guess=3;
+eps = 1e-6;
+     root_x = newton_rhapson(x_guess, eps);
 
     fprintf("root occurs at x = %.6f\n", root_x);
     fprintf("root value f(x) = %.9f\n", f(root_x));

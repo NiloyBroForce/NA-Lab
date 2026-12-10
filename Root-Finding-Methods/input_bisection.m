@@ -32,7 +32,8 @@ f = str2func(["@(x) " equation]);
 
 l = input("Enter left interval: ");
 r = input("Enter right interval: ");
-tolerance = 1e-4;
+tolerance = input("Enter tolerance eps (e.g., 1e-6): ");
+
 
 root = bisection(f, l, r, tolerance);
 
